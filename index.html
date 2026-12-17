@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calcul de moyenne</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 3rem auto;
+        max-width: 36rem;
+        padding: 0 1rem;
+      }
+
+      label,
+      input,
+      button {
+        display: block;
+        margin-top: 1rem;
+      }
+
+      input {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding: 0.5rem;
+        width: 24rem;
+      }
+
+      #result {
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Calcul de moyenne</h1>
+      <form id="average-form">
+        <label for="grades">Notes (séparées par des virgules)</label>
+        <input id="grades" name="grades" type="text" placeholder="12, 15, 18" required>
+        <button type="submit">Calculer la moyenne</button>
+      </form>
+      <p id="result" role="status" aria-live="polite"></p>
+    </main>
+    <script src="src/notes.js"></script>
+    <script>
+      const form = document.querySelector("#average-form");
+      const gradesInput = document.querySelector("#grades");
+      const result = document.querySelector("#result");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const grades = gradesInput.value.split(",").map((grade) => {
+          const value = grade.trim();
+          return value === "" ? Number.NaN : Number(value);
+        });
+
+        try {
+          result.textContent = `Moyenne : ${calculateAverage(grades).toFixed(2)}`;
+        } catch (error) {
+          result.textContent = error.message;
+        }
+      });
+    </script>
+  </body>
+</html>
